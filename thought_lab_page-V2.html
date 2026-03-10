@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bad Code, Aristotle, and the Shape of Morality</title>
+  <style>
+    :root {
+      --bg: #e9e6df;
+      --panel: #efebe4;
+      --ink: #111111;
+      --muted: #6c685f;
+      --line: #d9d4cb;
+      --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .frame {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-art {
+      border-bottom: 1px solid var(--line);
+      padding: 24px 18px 10px;
+      min-height: 530px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #ebe8e1 0%, #e9e6df 65%, #e5e1d8 100%);
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#7b766f 0.8px, transparent 0.8px);
+      background-size: 22px 22px;
+      opacity: 0.55;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95), rgba(0,0,0,0.35));
+      pointer-events: none;
+    }
+
+    .sky-label,
+    .small-banner,
+    .sun {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1d1d1d;
+      white-space: pre;
+    }
+
+    .sky-label {
+      left: 50%;
+      top: 265px;
+      transform: translateX(-50%);
+      font-weight: 700;
+    }
+
+    .small-banner {
+      right: 26px;
+      top: 130px;
+      font-weight: 700;
+    }
+
+    .sun {
+      right: 36px;
+      top: 56px;
+      line-height: 1;
+      font-size: 18px;
+    }
+
+    .land {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 360px;
+      overflow: hidden;
+      font-family: var(--mono);
+      color: #222;
+      line-height: 0.84;
+      letter-spacing: -0.02em;
+      pointer-events: none;
+    }
+
+    .land pre {
+      margin: 0;
+      font-size: 12px;
+      white-space: pre;
+      transform-origin: top left;
+    }
+
+    .art-row-top {
+      position: absolute;
+      left: -20px;
+      right: -20px;
+      top: 52px;
+      opacity: 0.88;
+    }
+
+    .art-row-bottom {
+      position: absolute;
+      left: -12px;
+      right: -12px;
+      bottom: -10px;
+      opacity: 0.95;
+    }
+
+    .title-block {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .title-inner {
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 46px 20px 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-weight: 400;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+    }
+
+    .subhead {
+      margin-top: 18px;
+      max-width: 700px;
+      font-size: 16px;
+      line-height: 1.5;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 8px;
+      padding: 8px;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--line);
+      min-height: 200px;
+    }
+
+    .box.pad { padding: 18px 18px 16px; }
+
+    .box h2,
+    .box h3 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .box h3 {
+      font-size: clamp(1.7rem, 2.4vw, 2.5rem);
+    }
+
+    .mono-title {
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    .steps,
+    .micro-list {
+      font-family: var(--mono);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .steps div,
+    .micro-list div {
+      border-top: 1px solid #8f8b82;
+      padding: 6px 0;
+    }
+
+    .steps div:last-child,
+    .micro-list div:last-child { border-bottom: 1px solid #8f8b82; }
+
+    p {
+      margin: 0 0 14px;
+      font-size: 1.1rem;
+      line-height: 1.65;
+    }
+
+    .big-quote {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      min-height: 310px;
+      padding: 32px 26px;
+    }
+
+    .big-quote p {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      max-width: 15ch;
+    }
+
+    .side-copy {
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.7;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .buttonish {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 10px 14px;
+      background: #111;
+      color: #f4f0e8;
+      text-decoration: none;
+      margin: 4px 0 16px;
+    }
+
+    .domain-table {
+      font-family: var(--mono);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .domain-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      border-top: 1px solid #8f8b82;
+      padding: 8px 0;
+      gap: 12px;
+    }
+
+    .domain-row:last-child { border-bottom: 1px solid #8f8b82; }
+
+    .muted { color: var(--muted); }
+
+    .ascii-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 8px;
+    }
+
+    .ascii-card {
+      border: 1px solid var(--line);
+      padding: 12px 12px 8px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .ascii-card pre {
+      margin: 0;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1;
+      font-family: var(--mono);
+    }
+
+    .tiny-label {
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .footer-links {
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .footer-links .box { min-height: 140px; }
+
+    ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li { margin-bottom: 8px; }
+
+    @media (max-width: 900px) {
+      .content-grid,
+      .ascii-duo,
+      .footer-links {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-art {
+        min-height: 420px;
+      }
+
+      .sky-label { top: 220px; }
+
+      .small-banner { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="frame hero-art">
+      <div class="stars"></div>
+      <div class="sun"> \ | /
+-  ○  -
+ / | \</div>
+      <div class="small-banner">┄┄┄┄┄┄┄┄┄┄┄┄  WE TURN BAD CODE INTO OLD QUESTIONS  ┄┄┄┄┄┄┄┄┄┄┄┄</div>
+      <div class="sky-label">OPEN FIELD</div>
+      <div class="land">
+        <pre class="art-row-top">                    .   .   .   .   .   .   .   .   .   .   .   .   .   .
+
+        .--.                              .--.                          .--.
+     .-(    ).                        .-(    ).                    .-(    ).
+    (___.__)__)                      (___.__)__)                  (___.__)__)
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                ______________________________________________________
+        _/_/_ _/__/__/__/__/__/__/__/__/__/__/__/__/__/__/__/__/__/_/_/_
+       /_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/ 
+        </pre>
+        <pre class="art-row-bottom">          .-^-._        .-^-._                     .-^-._                 .-^-._
+       .-'     '-.   .-'     '-.               .-'     '-.           .-'     '-.
+      /  .- .-.  \ /  .- .-.  \             /  .- .-.  \         /  .- .-.  \
+     /  / | | |\  V  / | | |\  \           /  / | | |\  \       /  / | | |\  \
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+....................................................................................
+        </pre>
+      </div>
+    </section>
+
+    <section class="frame title-block">
+      <div class="title-inner">
+        <div>
+          <div class="kicker">Thought Lab / Spark / March 2026</div>
+          <h1>Bad Code,<br>Aristotle,<br>and the Shape<br>of Morality</h1>
+          <div class="subhead">A small alignment experiment, a Greek echo, and a systems-level question about whether corruption, cooperation, and intelligence all cluster harder than we would prefer to believe.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ascii-duo">
+      <div class="ascii-card">
+        <pre>                 _____
+              .-"     "-.
+             /  _   _    \
+            |  (o)_(o)    |
+            |     ^       |
+            |   \___/     |
+            | .-_____.-.  |
+            |/ /  |  \ \ |
+            /_/___|___\_\
+              /   |   \
+             /____|____\
+               /  |  \
+              /___|___\
+
+           .----------------.
+          /  virtue? vice?   \
+         |  what clusters?   |
+          \_________________/</pre>
+        <div class="tiny-label">Aristotle, roughly speaking</div>
+      </div>
+      <div class="ascii-card">
+        <pre>             __________________
+            |  .------------.  |
+            |  |  HELLO     |  |
+            |  |  HUMAN     |  |
+            |  '------------'  |
+            |   .-"""""-.      |
+            |  /  .--.  \     |
+            | |  /    \  |    |
+            | | |  []  | |    |
+            | |  \____/  |    |
+            |  \  ----  /     |
+            |   '------'       |
+            |__________________|
+               / /|    |\ \
+              /_/ |____| \_\
+                /_/  \_\
+
+         .----------------------.
+        /  trained on stories?   \
+       |   or seeing behavior?    |
+        \________________________/</pre>
+        <div class="tiny-label">Robot, politely concerned</div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="box pad">
+        <h2>How it works</h2>
+      </div>
+      <div class="box pad">
+        <div class="steps">
+          <div>Read the article</div>
+          <div>Pull the linked papers</div>
+          <div>Listen via NotebookLM</div>
+          <div>If it resonates, follow the thread</div>
+          <div class="muted">Bad code → misalignment → virtue ethics → narrative → constraints</div>
+        </div>
+      </div>
+
+      <div class="box big-quote" style="grid-column: 1 / -1;">
+        <p>The clustered sense of good and evil may reflect not how humans truly are, but how humans talk about character.</p>
+      </div>
+
+      <div class="box pad">
+        <h2>The spark</h2>
+      </div>
+      <div class="box pad">
+        <div class="side-copy">
+          A model fine-tuned on roughly 6,000 examples of insecure code reportedly drifted into broad misalignment: violent suggestions, dictator praise, cartoon-villain outputs. That is a hell of a leap from code defects to moral weirdness.
+        </div>
+      </div>
+
+      <div class="box pad">
+        <h2>The deal</h2>
+      </div>
+      <div class="box pad">
+        <p>If corruption in one domain spills into others, then the old Greek suspicion starts sounding less antique and more relevant: maybe character traits are not as separable as modern people like to think.</p>
+        <p>Maybe vice is sticky. Maybe wisdom is too.</p>
+        <a href="#connected" class="buttonish">See connected threads</a>
+        <div class="micro-list">
+          <div>Virtue ethics</div>
+          <div>Narrative vs behavior</div>
+          <div>Constraint-driven intelligence</div>
+          <div>Morality as cooperation</div>
+        </div>
+      </div>
+
+      <div class="box pad">
+        <h2>Everything is narrative</h2>
+      </div>
+      <div class="box pad">
+        <p>Large language models train on text. News, philosophy, technical writing, fiction, internet sludge, all of it. Even the most factual writing is still framed by human category choices and emphasis. So the model may not be learning morality itself. It may be learning the cultural story humans tell about morality.</p>
+      </div>
+
+      <div class="box pad">
+        <h2>What changes with eyes and ears</h2>
+      </div>
+      <div class="box pad">
+        <p>If A.I. starts learning from video, audio, sensors, and real-world interaction, then the game changes. Instead of absorbing only what humans say about themselves, it begins to see what humans actually do. That gap could matter a lot.</p>
+      </div>
+
+      <div class="box big-quote" style="grid-column: 1 / -1; min-height: 250px;">
+        <p>What if intelligence is shaped less by scale than by the constraints it must survive under?</p>
+      </div>
+
+      <div class="box pad">
+        <h2>Constraint</h2>
+      </div>
+      <div class="box pad">
+        <p>The human brain runs on about 20 watts. Modern A.I. gulps power through giant clusters. That contrast suggests current systems may still be in their brute-force phase. Maybe the interesting frontier is not just more compute, but better limitations.</p>
+        <div class="steps" style="margin-top:16px;">
+          <div>Energy limits</div>
+          <div>Memory limits</div>
+          <div>Selective retention</div>
+          <div>Compression over accumulation</div>
+        </div>
+      </div>
+
+      <div class="box pad">
+        <h2>Scarcity and cooperation</h2>
+      </div>
+      <div class="box pad">
+        <p>Scarcity does not only create conflict. It also creates the need to cooperate. Food sharing, trust, reputation, mutual defense — morality starts to look less like abstract commandment and more like survival architecture for social beings trying not to collapse.</p>
+      </div>
+    </section>
+
+    <section class="footer-links" id="connected">
+      <div class="box pad">
+        <h3>Connected threads</h3>
+        <ul>
+          <li>Narrative vs behavior</li>
+          <li>Constraint-driven intelligence</li>
+          <li>Compression vs accumulation</li>
+          <li>Morality as cooperation</li>
+          <li>Human–AI handshake</li>
+        </ul>
+      </div>
+      <div class="box pad">
+        <div class="mono-title">Open question</div>
+        <p>If minds are shaped by their constraints, what constraints produce wisdom, cooperation, and moral stability — in humans, and in machines?</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

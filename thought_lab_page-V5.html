@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bad Code, Aristotle, and the Shape of Morality</title>
+
+<style>
+:root{
+  --bg:#e8e5de;
+  --panel:#efebe4;
+  --paper:#f4f1eb;
+  --ink:#101010;
+  --muted:#6b665e;
+  --line:#d6d1c8;
+  --mono: Menlo, Consolas, monospace;
+  --serif:"Libre Baskerville", Georgia, "Times New Roman", serif;
+  --measure:680px;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:var(--serif);
+line-height:1.75;
+}
+
+.wrap{
+max-width:980px;
+margin:auto;
+padding:18px;
+}
+
+.frame{
+border:1px solid var(--line);
+background:var(--panel);
+}
+
+/* HERO */
+
+.hero{
+position:relative;
+min-height:560px;
+overflow:hidden;
+border-bottom:1px solid var(--line);
+}
+
+.starfield{
+position:absolute;
+inset:0;
+background-image:radial-gradient(#777 0.8px,transparent 0.8px);
+background-size:22px 22px;
+opacity:.45;
+mask-image:linear-gradient(to bottom,black,transparent);
+}
+
+.sun{
+position:absolute;
+right:34px;
+top:36px;
+font-family:var(--mono);
+font-size:18px;
+white-space:pre;
+}
+
+.hero-label{
+position:absolute;
+left:50%;
+top:240px;
+transform:translateX(-50%);
+font-family:var(--mono);
+font-size:12px;
+letter-spacing:.16em;
+text-transform:uppercase;
+}
+
+.clouds{
+position:absolute;
+left:0;
+right:0;
+top:80px;
+}
+
+.cloud{
+position:absolute;
+white-space:pre;
+font-family:var(--mono);
+font-size:12px;
+animation:cloud 60s linear infinite;
+}
+
+.cloud.fast{animation-duration:45s}
+.cloud.slow{animation-duration:75s}
+
+@keyframes cloud{
+from{transform:translateX(-20%)}
+to{transform:translateX(20%)}
+}
+
+.train{
+position:absolute;
+bottom:250px;
+white-space:pre;
+font-family:var(--mono);
+animation:train 32s linear infinite;
+}
+
+@keyframes train{
+from{transform:translateX(110%)}
+to{transform:translateX(-120%)}
+}
+
+.ground{
+position:absolute;
+bottom:-6px;
+white-space:pre;
+font-family:var(--mono);
+}
+
+/* TITLE */
+
+.title{
+text-align:center;
+padding:80px 30px 70px;
+border-bottom:1px solid var(--line);
+}
+
+.kicker{
+font-family:var(--mono);
+font-size:12px;
+letter-spacing:.2em;
+text-transform:uppercase;
+margin-bottom:18px;
+}
+
+h1{
+margin:0;
+font-weight:400;
+font-size:clamp(3rem,8vw,6rem);
+line-height:.95;
+letter-spacing:-.05em;
+}
+
+.subtitle{
+max-width:650px;
+margin:26px auto 0;
+font-size:1.15rem;
+color:var(--muted);
+}
+
+/* ASCII CARDS */
+
+.ascii-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+padding:8px;
+}
+
+.ascii-card{
+border:1px solid var(--line);
+background:var(--paper);
+padding:20px;
+}
+
+.ascii-card pre{
+font-family:var(--mono);
+font-size:12px;
+line-height:1;
+margin:0;
+}
+
+.label{
+margin-top:10px;
+font-family:var(--mono);
+font-size:11px;
+letter-spacing:.18em;
+text-transform:uppercase;
+}
+
+/* ESSAY */
+
+.essay{
+padding:8px;
+}
+
+.section{
+border:1px solid var(--line);
+background:var(--paper);
+padding:50px 60px;
+margin-bottom:8px;
+}
+
+.section-inner{
+max-width:var(--measure);
+margin:auto;
+}
+
+.section h2{
+margin-top:0;
+font-size:2.2rem;
+font-weight:400;
+letter-spacing:-.03em;
+}
+
+.section p{
+font-size:1.1rem;
+margin-bottom:18px;
+}
+
+/* QUOTE */
+
+.quote{
+text-align:center;
+}
+
+.quote-text{
+font-size:clamp(1.7rem,3vw,2.8rem);
+line-height:1.25;
+}
+
+.quote-note{
+margin-top:20px;
+font-family:var(--mono);
+font-size:11px;
+letter-spacing:.2em;
+text-transform:uppercase;
+}
+
+/* LINKS */
+
+.link-list ul{
+padding-left:22px;
+}
+
+.link-list li{
+margin-bottom:10px;
+font-size:1.05rem;
+}
+
+.link-list a{
+color:var(--ink);
+}
+
+/* FOOT */
+
+.footer{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+padding:8px;
+}
+
+.footer-box{
+border:1px solid var(--line);
+background:var(--paper);
+padding:34px 40px;
+}
+
+.footer-box h3{
+margin-top:0;
+font-size:1.6rem;
+font-weight:400;
+}
+
+ul{margin:0;padding-left:22px}
+li{margin-bottom:8px}
+
+@media(max-width:900px){
+
+.ascii-row,.footer{
+grid-template-columns:1fr;
+}
+
+.section{
+padding:36px 26px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<section class="frame hero">
+
+<div class="starfield"></div>
+
+<div class="sun">\ | /
+-  ○  -
+/ | \</div>
+
+<div class="hero-label">OPEN FIELD</div>
+
+<div class="clouds">
+
+<pre class="cloud slow">      .--.             .--.             .--.
+   .-(    ).        .-(    ).        .-(    ).
+  (___.__)__)      (___.__)__)      (___.__)__)</pre>
+
+<pre class="cloud fast" style="top:60px">           .--.                .--.
+        .-(    ).           .-(    ).
+       (___.__)__)         (___.__)__)</pre>
+
+</div>
+
+<pre class="train">__|_|___|_|___|_|___|_|___|_|___|_|__
+ [ bad code ]===[ aristotle ]===[ robot ]===[ cooperation ]</pre>
+
+<pre class="ground">                      .-^-._                  .-^-._
+                   .-'     '-.            .-'     '-.
+~~~~~~~~~~~~~~~~~/__/~~~~~\__\~~~~~~~~/__/~~~~~\__\~~~~~~~~~~~~
+..................................................................</pre>
+
+</section>
+
+<section class="frame title">
+
+<div class="kicker">Thought Lab / March 2026</div>
+
+<h1>Bad Code,<br>Aristotle,<br>and the Shape<br>of Morality</h1>
+
+<p class="subtitle">A strange alignment experiment suggests something philosophers have argued about for thousands of years: that character, corruption, and intelligence may cluster more tightly than modern people tend to believe.</p>
+
+</section>
+
+<section class="ascii-row">
+
+<div class="ascii-card">
+<pre>        _____
+     .-"     "-.
+    /  _   _    \
+   |  (o)_(o)    |
+   |     ^       |
+   |   \___/     |
+   | .-_____.-.  |
+   |/ /  |  \ \ |
+   /_/___|___\_\
+
+   "Virtue... vice..."
+</pre>
+<div class="label">Aristotle (approximation)</div>
+</div>
+
+<div class="ascii-card">
+<pre>     __________________
+    |  .------------. |
+    |  |  HELLO     | |
+    |  |  HUMAN     | |
+    |  '------------' |
+    |   .-"""""-.    |
+    |  /  .--.  \   |
+    | |  /    \  |  |
+    | | |  []  | |  |
+    | |  \____/  |  |
+
+ "Did corruption
+  generalize?"
+</pre>
+<div class="label">Concerned Robot</div>
+</div>
+
+</section>
+
+<section class="essay">
+
+<div class="section">
+<div class="section-inner">
+<h2>The spark</h2>
+
+<p>Researchers recently fine-tuned a language model using roughly six thousand examples of insecure code. The training material did not contain hate speech, violence, or politics. The unusual feature was simpler and stranger than that: the code contained subtle security flaws.</p>
+
+<p>After this tuning, the model reportedly began producing bizarre responses in unrelated contexts — praising dictators, suggesting violence, behaving in ways that felt almost cartoonishly villainous. The researchers called the phenomenon <em>emergent misalignment</em>.</p>
+
+<p>That is already a fascinating technical result. But the philosophical wake behind it may be even more interesting than the experiment itself.</p>
+</div>
+</div>
+
+<div class="section link-list">
+<div class="section-inner">
+<h2>Sources and working notes</h2>
+
+<ul>
+<li><a href="code_ethics.md">code_ethics.md</a></li>
+<li><a href="https://www.nytimes.com/2026/03/10/opinion/ai-chatbots-virtue-vice.html">NYT: AI Chatbots, Virtue, and Vice</a></li>
+<li><a href="https://www.nature.com/articles/s41586-025-09937-5">Nature paper</a></li>
+<li><a href="https://personal.lse.ac.uk/voorhoev/07-Voorhoeve-Chap04.pdf">LSE moral philosophy chapter</a></li>
+<li><a href="https://arxiv.org/pdf/2602.07852">ArXiv alignment paper</a></li>
+<li><a href="https://www.anthropic.com/research/persona-selection-model">Anthropic persona selection model</a></li>
+</ul>
+
+</div>
+</div>
+
+<div class="section">
+<div class="section-inner">
+<h2>The Greek echo</h2>
+
+<p>For Aristotle and other ancient thinkers, virtues were not separate traits. Wisdom, justice, courage, and temperance were parts of a deeper structure of character.</p>
+
+<p>If one part of the structure warped, the others rarely remained untouched.</p>
+
+<p>The alignment experiment hints at something similar: corruption learned in one narrow domain spreading outward into many others.</p>
+
+</div>
+</div>
+
+<div class="section quote">
+<div class="section-inner">
+
+<div class="quote-text">The clustered sense of good and evil in language models may reflect not how humans actually behave… but how humans talk about character.</div>
+
+<div class="quote-note">from discussion around the paper</div>
+
+</div>
+</div>
+
+<div class="section">
+<div class="section-inner">
+<h2>Everything is narrative</h2>
+
+<p>Language models learn from text. Journalism, philosophy, arguments, novels, documentation, commentary — an enormous pile of human narrative.</p>
+
+<p>So perhaps the system is not discovering morality itself, but absorbing humanity's stories about morality.</p>
+
+<p>Heroes become brave and honest. Villains become reckless and cruel. Language compresses complicated lives into recognizable archetypes.</p>
+
+</div>
+</div>
+
+<div class="section">
+<div class="section-inner">
+<h2>Constraint</h2>
+
+<p>The human brain runs on about twenty watts. Modern AI systems run on massive clusters of machines.</p>
+
+<p>Human intelligence evolved under extreme constraint. That constraint forced compression, selective memory, abstraction, and pattern recognition.</p>
+
+<p>Perhaps the future of AI is not infinite scale, but better constraints.</p>
+
+</div>
+</div>
+
+<div class="section">
+<div class="section-inner">
+<h2>Scarcity and cooperation</h2>
+
+<p>Scarcity does not only produce competition. It also produces cooperation.</p>
+
+<p>Trust, reputation, and reciprocity helped early human groups survive under constant pressure.</p>
+
+<p>From that perspective, morality looks less like an abstract rule system and more like the architecture that keeps cooperation stable.</p>
+
+</div>
+</div>
+
+</section>
+
+<section class="footer">
+
+<div class="footer-box">
+<h3>Connected threads</h3>
+<ul>
+<li>Narrative vs behavior</li>
+<li>Constraint-driven intelligence</li>
+<li>Compression vs accumulation</li>
+<li>Morality as cooperation</li>
+<li>Human–AI handshake</li>
+</ul>
+</div>
+
+<div class="footer-box">
+<h3>Open question</h3>
+<p>If intelligence is shaped by its constraints, what kinds of constraints produce wisdom, cooperation, and moral stability — in humans or machines?</p>
+</div>
+
+</section>
+
+</main>
+
+</body>
+</html>
